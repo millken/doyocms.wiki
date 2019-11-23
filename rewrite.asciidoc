@@ -1,0 +1,137 @@
+各主机规则使用方法请咨询您的主机商
+Apache Web Server(独立主机用户)
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{QUERY_STRING} ^(.*)$
+RewriteRule ^(.*)/article/(\w+)\.html$ $1/index.php?c=article&file=$2&%1
+RewriteCond %{QUERY_STRING} ^(.*)$
+RewriteRule ^(.*)/article/type/([0-9]+)-([0-9]+)\.html$ $1/index.php?c=article&a=type&tid=$2&page=$3%1
+RewriteCond %{QUERY_STRING} ^(.*)$
+RewriteRule ^(.*)/product/(\w+)([0-9]+)\.html$ $1/index.php?c=product&file=$2&page=$3&%1
+RewriteCond %{QUERY_STRING} ^(.*)$
+RewriteRule ^(.*)/product/type/([0-9]+)-([0-9]+)\.html$ $1/index.php?c=product&a=type&tid=$2&page=$3%1
+RewriteCond %{QUERY_STRING} ^(.*)$
+RewriteRule ^(.*)/channel/(\w+)/(\w+)([0-9]+)\.html$ $1/index.php?c=channel&molds=$2&file=$3&page=$4&%1
+RewriteCond %{QUERY_STRING} ^(.*)$
+RewriteRule ^(.*)/channel/type/([0-9]+)-([0-9]+)\.html$ $1/index.php?c=channel&a=type&tid=$2&page=$3%1
+RewriteCond %{QUERY_STRING} ^(.*)$
+RewriteRule ^(.*)/message/type/([0-9]+)-([0-9]+)\.html$ $1/index.php?c=message&a=type&tid=$2&page=$3%1
+RewriteCond %{QUERY_STRING} ^(.*)$
+RewriteRule ^(.*)/special/([0-9]+)-([0-9]+)\.html$ $1/index.php?c=special&sid=$2&page=$3%1
+RewriteCond %{QUERY_STRING} ^(.*)$
+RewriteRule ^(.*)/(\w+)\.html$ $1/index.php?file=$2%1
+</IfModule>
+
+
+Apache Web Server(虚拟主机用户)
+
+# 将 RewriteEngine 模式打开
+RewriteEngine On
+
+# 修改以下语句中的 / 改为您的DOYO系统目录地址，如果程序放在根目录中则无需修改
+RewriteBase /
+
+# Rewrite 系统规则请勿修改
+RewriteCond %{QUERY_STRING} ^(.*)$
+RewriteRule ^article/(\w+)\.html$ index.php?c=article&file=$1&%1
+RewriteCond %{QUERY_STRING} ^(.*)$
+RewriteRule ^article/type/([0-9]+)-([0-9]+)\.html$ index.php?c=article&a=type&tid=$1&page=$2%1
+RewriteCond %{QUERY_STRING} ^(.*)$
+RewriteRule ^product/(\w+)([0-9]+)\.html$ index.php?c=product&file=$1&page=$2&%1
+RewriteCond %{QUERY_STRING} ^(.*)$
+RewriteRule ^product/type/([0-9]+)-([0-9]+)\.html$ index.php?c=product&a=type&tid=$1&page=$2%1
+RewriteCond %{QUERY_STRING} ^(.*)$
+RewriteRule ^channel/(\w+)/(\w+)([0-9]+)\.html$ index.php?c=channel&molds=$1&file=$2&page=$3&%1
+RewriteCond %{QUERY_STRING} ^(.*)$
+RewriteRule ^channel/type/([0-9]+)-([0-9]+)\.html$ index.php?c=channel&a=type&tid=$1&page=$2%1
+RewriteCond %{QUERY_STRING} ^(.*)$
+RewriteRule ^message/type/([0-9]+)-([0-9]+)\.html$ index.php?c=message&a=type&tid=$1&page=$2%1
+RewriteCond %{QUERY_STRING} ^(.*)$
+RewriteRule ^special/([0-9]+)-([0-9]+)\.html$ index.php?c=special&sid=$1&page=$2%1
+RewriteCond %{QUERY_STRING} ^(.*)$
+RewriteRule ^(\w+)\.html$ index.php?file=$1%1
+
+
+IIS Web Server(独立主机用户)
+
+# 将 RewriteEngine 模式打开
+[ISAPI_Rewrite]
+
+# 3600 = 1 hour
+CacheClockRate 3600
+
+RepeatLimit 32
+
+# Protect httpd.ini and httpd.parse.errors files
+# from accessing through HTTP
+RewriteRule ^(.*)/article/(\w+)\.html(\?(.*))*$ $1/index\.php\?c=article&file=$2&$4
+RewriteRule ^(.*)/article/type/([0-9]+)-([0-9]+)\.html(\?(.*))*$ $1/index\.php\?c=article&a=type&tid=$2&page=$3&$5
+RewriteRule ^(.*)/product/(\w+)([0-9]+)\.html(\?(.*))*$ $1/index\.php\?c=product&file=$2&page=$3&$5
+RewriteRule ^(.*)/product/type/([0-9]+)-([0-9]+)\.html(\?(.*))*$ $1/index\.php\?c=product&a=type&tid=$2&page=$3&$5
+RewriteRule ^(.*)/channel/(\w+)/(\w+)([0-9]+)\.html(\?(.*))*$ $1/index\.php\?c=channel&molds=$2&file=$3&page=$4&$6
+RewriteRule ^(.*)/channel/type/([0-9]+)-([0-9]+)\.html(\?(.*))*$ $1/index\.php\?c=channel&a=type&tid=$2&page=$3&$5
+RewriteRule ^(.*)/message/type/([0-9]+)-([0-9]+)\.html(\?(.*))*$ $1/index\.php\?c=message&a=type&tid=$2&page=$3&$5
+RewriteRule ^(.*)/special/([0-9]+)-([0-9]+)\.html(\?(.*))*$ $1/index\.php\?c=special&sid=$2&page=$3&$5
+RewriteRule ^(.*)/(\w+)\.html(\?(.*))*$ $1/index\.php\?file=$2&$4
+
+
+IIS7 Web Server(独立主机用户)
+
+<rewrite>
+<rules>
+<rule name="article">
+	<match url="^(.*/)*article/(\w+).html\?*(.*)$" />
+	<action type="Rewrite" url="{R:1}/index.php\?c=article&file={R:2}&{R:3}" />
+</rule>
+<rule name="article_type">
+	<match url="^(.*/)*article/type/([0-9]+)-([0-9]+).html\?*(.*)$" />
+	<action type="Rewrite" url="{R:1}/index.php\?c=article&a=type&tid={R:2}&page={R:3}&a=type&{R:4}" />
+</rule>
+<rule name="product">
+	<match url="^(.*/)*product/(\w+)([0-9]+).html\?*(.*)$" />
+	<action type="Rewrite" url="{R:1}/index.php\?c=product&file={R:2}&page={R:3}&{R:4}" />
+</rule>
+<rule name="product_type">
+	<match url="^(.*/)*product/type/([0-9]+)-([0-9]+).html\?*(.*)$" />
+	<action type="Rewrite" url="{R:1}/index.php\?c=product&a=type&tid={R:2}&page={R:3}&a=type&{R:4}" />
+</rule>
+<rule name="channel">
+	<match url="^(.*/)*channel/(\w+)/(\w+)([0-9]+).html\?*(.*)$" />
+	<action type="Rewrite" url="{R:1}/index.php\?c=channel&molds={R:2}&file={R:3}&page={R:4}&{R:5}" />
+</rule>
+<rule name="channel_type">
+	<match url="^(.*/)*channel/type/([0-9]+)-([0-9]+).html\?*(.*)$" />
+	<action type="Rewrite" url="{R:1}/index.php\?c=channel&a=type&tid={R:2}&page={R:3}&a=type&{R:4}" />
+</rule>
+<rule name="message_type">
+	<match url="^(.*/)*message/type/([0-9]+)-([0-9]+).html\?*(.*)$" />
+	<action type="Rewrite" url="{R:1}/index.php\?c=message&a=type&tid={R:2}&page={R:3}&a=type&{R:4}" />
+</rule>
+<rule name="special">
+	<match url="^(.*/)*special/([0-9]+)-([0-9]+).html\?*(.*)$" />
+	<action type="Rewrite" url="{R:1}/index.php\?c=special&sid={R:2}&page={R:3}&{R:4}" />
+</rule>
+<rule name="special">
+	<match url="^(.*/)*(\w+).html\?*(.*)$" />
+	<action type="Rewrite" url="{R:1}/index.php\?file={R:2}&{R:3}" />
+</rule>
+</rules>
+</rewrite>
+
+
+Nginx Web Server
+
+rewrite ^([^\.]*)/article/(\w+)\.html$ $1/index.php?c=article&file=$2 last;
+rewrite ^([^\.]*)/article/type/([0-9]+)-([0-9]+)\.html$ $1/index.php?c=article&a=type&tid=$2&page=$3 last;
+rewrite ^([^\.]*)/product/(\w+)([0-9]+)\.html$ $1/index.php?c=product&file=$2&page=$3 last;
+rewrite ^([^\.]*)/product/type/([0-9]+)-([0-9]+)\.html$ $1/index.php?c=product&a=type&tid=$2&page=$3 last;
+rewrite ^([^\.]*)/channel/(\w+)/(\w+)([0-9]+)\.html$ $1/index.php?c=channel&molds=$2&file=$3&page=$4 last;
+rewrite ^([^\.]*)/channel/type/([0-9]+)-([0-9]+)\.html$ $1/index.php?c=channel&a=type&tid=$2&page=$3 last;
+rewrite ^([^\.]*)/message/type/([0-9]+)-([0-9]+)\.html$ $1/index.php?c=message&a=type&tid=$2&page=$3 last;
+rewrite ^([^\.]*)/special/([0-9]+)-([0-9]+)\.html$ $1/index.php?c=special&sid=$2&page=$3 last;
+rewrite ^([^\.]*)/(\w+)\.html$ $1/index.php?file=$2 last;
+if (!-e $request_filename) {
+	return 404;
+}
+
